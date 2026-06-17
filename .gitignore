@@ -1,0 +1,70 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environment
+venv/
+.env/
+.venv/
+
+# Model weights
+*.pt
+weights/
+construction_area/
+natural_disaster/
+
+# Images and test data
+test_images/
+*.jpg
+*.jpeg
+*.png
+*.bmp
+*.tiff
+*.tif
+*.webp
+!frontend/public/*.jpg
+!frontend/public/*.png
+
+# Video files
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.webm
+
+# Uploads and static files (runtime generated)
+backend/uploads/
+backend/static/
+
+# Node
+node_modules/
+dist/
+.next/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# ZIP archives
+*.zip
+*.tar.gz
+
+# Environment config
+.env
+.env.local
+.env.*.local
+
+# Git
+*.orig

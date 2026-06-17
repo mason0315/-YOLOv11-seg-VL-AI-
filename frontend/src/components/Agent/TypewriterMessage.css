@@ -1,0 +1,52 @@
+.tw-container {
+  cursor: pointer;
+  line-height: 1.6;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+}
+
+.tw-content {
+  /* Markdown 内容样式 */
+}
+
+.tw-content p {
+  margin: 0 0 8px;
+}
+
+.tw-content ul, .tw-content ol {
+  margin: 4px 0;
+  padding-left: 20px;
+}
+
+.tw-content code {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  background: rgba(0, 0, 0, 0.04);
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+.tw-content pre {
+  background: rgba(0, 0, 0, 0.03);
+  padding: 10px 12px;
+  border-radius: 6px;
+  overflow-x: auto;
+  margin: 8px 0;
+}
+
+.tw-content pre code {
+  background: none;
+  padding: 0;
+}
+
+.tw-cursor {
+  animation: tw-blink 1s step-end infinite;
+  font-weight: normal;
+  opacity: 1;
+  color: var(--primary);
+}
+
+@keyframes tw-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}

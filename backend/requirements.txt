@@ -1,0 +1,28 @@
+﻿# ===== 基础框架 =====
+fastapi>=0.110.0
+uvicorn[standard]>=0.29.0
+python-multipart>=0.0.12
+ultralytics>=8.3.0
+opencv-python>=4.9.0
+pillow>=10.0.0
+numpy>=1.24.0
+aiofiles>=24.1.0
+pydantic>=2.0.0
+torch>=2.0.0
+httpx>=0.27.0
+
+# ===== Agent 核心框架 =====
+langgraph>=1.0.0
+langchain>=1.0.0
+langchain-community>=0.4.0
+
+# ===== 向量数据库 & 嵌入 =====
+chromadb>=1.0.0
+sentence-transformers>=5.0.0
+
+# ===== 记忆与缓存 =====
+redis>=5.0.0
+
+# ===== 数据库 =====
+sqlalchemy>=2.0.0
+asyncpg>=0.29.0

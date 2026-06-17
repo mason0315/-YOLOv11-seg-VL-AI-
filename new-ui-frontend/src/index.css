@@ -1,0 +1,274 @@
+@import "tailwindcss";
+
+/* ── 中文字体 ──────────────────────────────────────────── */
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700;900&family=Noto+Serif+SC:wght@400;600;700;900&family=JetBrains+Mono:wght@400;500;600&display=swap");
+
+/* ── Tailwind v4 Theme ─────────────────────────────────── */
+@theme {
+    /* 主色系：水墨黑 + 中国红 */
+    --color-primary: #1a1a1a;
+    --color-accent: #c41e3a;
+    --color-accent-2: #0f766e;
+    --color-accent-3: #d97706;
+    --color-accent-4: #6d28d9;
+    --color-ink: #1a1a1a;
+    --color-paper: #fafaf9;
+
+    --font-family-sans:
+        "Noto Sans SC", "PingFang SC", "Microsoft YaHei", ui-sans-serif,
+        system-ui, sans-serif;
+    --font-family-serif:
+        "Noto Serif SC", "SimSun", "STSong", ui-serif, Georgia, serif;
+    --font-family-mono:
+        "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* ── shadcn/ui Theme (minimalist light) ─────────────────── */
+:root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
+    --primary: 0 0% 10%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 98%;
+    --secondary-foreground: 0 0% 10%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 348 72% 44%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 10%;
+    --input: 0 0% 90%;
+    --ring: 348 72% 44%;
+    --radius: 0.5rem;
+}
+
+/* ── Tailwind Base ─────────────────────────────────────── */
+@layer base {
+    * {
+        @apply border-ink/15;
+    }
+
+    html {
+        @apply bg-white text-ink antialiased;
+        font-family:
+            "Noto Sans SC", "PingFang SC", "Microsoft YaHei", ui-sans-serif,
+            system-ui, sans-serif;
+        height: 100%;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+        @apply bg-white text-ink antialiased;
+        font-family:
+            "Noto Sans SC", "PingFang SC", "Microsoft YaHei", ui-sans-serif,
+            system-ui, sans-serif;
+        height: 100%;
+        margin: 0;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        @apply font-bold tracking-tight text-ink;
+        font-family:
+            "Noto Sans SC", "PingFang SC", "Microsoft YaHei", ui-sans-serif,
+            system-ui, sans-serif;
+    }
+
+    code,
+    pre,
+    kbd,
+    samp,
+    .mono {
+        font-family:
+            "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo,
+            Consolas, "Liberation Mono", monospace;
+    }
+}
+
+/* ── Panel / Card ─────────────────────────────────────── */
+.panel {
+    @apply bg-white rounded-lg border-2 border-ink text-left;
+}
+
+.panel-hover {
+    @apply bg-white rounded-lg border-2 border-ink text-left;
+    @apply hover:border-accent transition-colors;
+}
+
+.glass-panel {
+    @apply bg-white/90 backdrop-blur-sm rounded-lg border-2 border-ink;
+}
+
+/* ── Card glow ────────────────────────────────────────── */
+.card-glow {
+    position: relative;
+    overflow: hidden;
+}
+.card-glow::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    background: linear-gradient(
+        135deg,
+        rgba(196, 30, 58, 0.04),
+        transparent 60%
+    );
+    pointer-events: none;
+}
+.card-glow:hover::before {
+    opacity: 1;
+}
+
+/* ── Grid background ──────────────────────────────────── */
+.grid-bg {
+    background-image:
+        linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+    background-size: 24px 24px;
+}
+
+/* ── Gradient text ────────────────────────────────────── */
+.gradient-text {
+    background: linear-gradient(135deg, #1a1a1a 20%, #c41e3a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ── Animations ───────────────────────────────────────── */
+@keyframes animate-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.animate-in {
+    animation: animate-in 0.5s ease-out both;
+}
+.animate-in > * {
+    opacity: 0;
+    animation: animate-in 0.5s ease-out forwards;
+}
+.animate-in > *:nth-child(1) {
+    animation-delay: 0ms;
+}
+.animate-in > *:nth-child(2) {
+    animation-delay: 75ms;
+}
+.animate-in > *:nth-child(3) {
+    animation-delay: 150ms;
+}
+.animate-in > *:nth-child(4) {
+    animation-delay: 225ms;
+}
+.animate-in > *:nth-child(5) {
+    animation-delay: 300ms;
+}
+.animate-in > *:nth-child(6) {
+    animation-delay: 375ms;
+}
+.animate-in > *:nth-child(7) {
+    animation-delay: 450ms;
+}
+.animate-in > *:nth-child(8) {
+    animation-delay: 525ms;
+}
+
+/* ── Scrollbar ────────────────────────────────────────── */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: #fafaf9;
+}
+::-webkit-scrollbar-thumb {
+    background: #d4d4d4;
+    border-radius: 0.5rem;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #a3a3a3;
+}
+.scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+
+/* ── Selection ────────────────────────────────────────── */
+::selection {
+    background: rgba(196, 30, 58, 0.12);
+    color: #1a1a1a;
+}
+
+/* ── Focus ────────────────────────────────────────────── */
+*:focus-visible {
+    @apply outline-none ring-2 ring-accent/30 ring-offset-2 ring-offset-white;
+}
+
+/* ── Links ────────────────────────────────────────────── */
+a {
+    color: #c41e3a;
+    text-decoration: none;
+    transition: color 150ms ease;
+}
+a:hover {
+    color: #991b1b;
+}
+
+/* ── Form Inputs ──────────────────────────────────────── */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="search"],
+input[type="number"],
+textarea,
+select {
+    @apply rounded-lg border-2 border-ink px-4 py-2.5 text-ink bg-white;
+    @apply focus:outline-none focus:border-accent transition-colors;
+    font-family:
+        "Noto Sans SC", "PingFang SC", "Microsoft YaHei", ui-sans-serif,
+        system-ui, sans-serif;
+}
+input::placeholder,
+textarea::placeholder {
+    color: #a3a3a3;
+}
+
+/* ── Shimmer ──────────────────────────────────────────── */
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+.shimmer {
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(0, 0, 0, 0.03),
+        transparent
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+}
